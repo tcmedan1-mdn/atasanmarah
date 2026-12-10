@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>SATU HARI DI KURSI ATASAN - Game Refleksi Kepemimpinan</title>
+<meta name="claude:search" content="Game refleksi kepemimpinan berbahasa Indonesia. Pemain menjadi atasan yang mudah marah dan menghadapi enam situasi kantor: laporan salah, target meleset, karyawan terlambat, kesalahan besar, surat resign, dan keluarga di rumah. Tiap pilihan menampilkan suara hati bawahan dan akibatnya, diakhiri janji perubahan. Latar berubah warna dari merah ke biru, musik adaptif.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e0d14">
+<style>
+:root{--ink:#f1ece4;--mute:#b9b3a8;--amber:#ffb454;--good:#5fd0c0;--bad:#ff6b5e;--line:#3a3646;--panel:rgba(14,13,20,.9);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0e0d14;color:var(--ink);font:16px/1.6 system-ui,'Segoe UI',sans-serif;min-height:100vh}
+#glow{position:fixed;inset:0;z-index:0;background-color:hsl(60 55% 22%);transition:background-color 1.6s}
+#glow::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0,rgba(14,13,20,0) 0,#0e0d14 78%)}
+#glow.hot{animation:hb 1s ease-in-out infinite}
+@keyframes hb{50%{opacity:.55}}
+main{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:56px 14px 36px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:10px}
+h1,h2{font-family:Georgia,serif;font-weight:700;line-height:1.25}
+h1{font-size:29px;margin-bottom:10px}h2{font-size:21px;margin-bottom:8px}
+p{color:var(--mute);font-size:15px}.q{color:var(--ink);font-size:16px}
+.hidden{display:none!important}
+.btn{display:block;width:100%;margin-top:16px;padding:15px;border:0;border-radius:12px;background:var(--amber);color:#2b1a05;font:700 16px system-ui,sans-serif;cursor:pointer}
+.btn:disabled{opacity:.4}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible,select:focus-visible,#snd:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+input,select{width:100%;margin-top:12px;padding:14px;border-radius:12px;border:1px solid var(--line);background:#1b1924;color:var(--ink);font-size:16px}
+.opt{display:block;width:100%;text-align:left;margin-top:10px;padding:14px;border-radius:12px;border:1px solid var(--line);border-left:4px solid var(--amber);background:#1b1924;color:var(--ink);font:15px/1.5 system-ui,sans-serif;cursor:pointer}
+.opt:active{background:#2a2636}
+.opt.on{border-color:var(--good);background:#1d2e2e}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px 14px}
+.m{font-size:12px;color:var(--mute)}.m b{color:var(--ink);float:right}
+.bar{height:7px;background:#1b1924;border-radius:9px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--good);transition:width .6s,background .6s}
+.low i{background:var(--bad)}
+.clock{font-family:Georgia,serif;font-size:34px;color:var(--amber);line-height:1}
+.place{font-size:13px;color:var(--mute);margin:2px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{padding:4px 10px;border-radius:99px;font-size:13px;border:1px solid var(--line)}
+.up{color:var(--good);border-color:var(--good)}.dn{color:var(--bad);border-color:var(--bad)}
+.voice{margin-top:14px;padding:12px 14px;border-left:3px solid var(--bad);background:#1b1924;border-radius:0 12px 12px 0;font-style:italic;font-size:15px}
+.voice small{display:block;font-style:normal;color:var(--mute);font-size:12px;margin-bottom:2px}
+.ref{margin-top:14px;padding:12px 14px;border-left:3px solid var(--good);background:#1b1924;border-radius:0 12px 12px 0;font-size:15px}
+.card{margin-top:14px;padding:16px;border:1px solid var(--amber);border-radius:14px;background:#1b1924}
+.card li{margin:8px 0 0 18px;font-size:15px}
+#snd{position:fixed;top:max(10px,env(safe-area-inset-top,0px));right:12px;z-index:5;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:18px;cursor:pointer}
+.by{text-align:center;font-size:11px;color:#7d778a;margin-top:14px}
+.boss{max-width:210px;margin:0 auto 4px}.boss svg{width:100%;height:auto;display:block}.bcap{text-align:center;font-style:italic;color:var(--ink);min-height:26px;margin-bottom:6px}.rep{display:block;margin:0 auto 14px;background:none;border:1px solid var(--line);color:var(--mute);padding:7px 14px;border-radius:99px;font-size:13px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){#glow.hot{animation:none}}
+</style>
+</head>
+<body>
+<div id="glow"></div>
+<button id="snd" aria-label="Nyalakan atau matikan musik">🔊</button>
+<main>
+<div class="panel hud hidden" id="hud">
+ <div class="m" id="mt">Tim <b>0</b><div class="bar"><i></i></div></div>
+ <div class="m" id="mh">Hasil <b>0</b><div class="bar"><i></i></div></div>
+ <div class="m" id="mc">Tenang <b>0</b><div class="bar"><i></i></div></div>
+</div>
+
+<section class="panel" id="s0">
+ <h1>Satu Hari di Kursi Atasan</h1>
+ <p class="q">Kamu pemimpin yang dikenal tegas. Orang lain menyebutnya galak. Hari ini ada enam situasi di kantor, dan di setiap situasi kamu yang memutuskan bagaimana bereaksi.</p>
+ <p style="margin-top:10px">Pilih seperti biasanya kamu bereaksi. Lihat apa yang terjadi setelahnya, termasuk apa yang tidak pernah mereka ucapkan di depanmu.</p>
+ <input id="nama" type="text" placeholder="Nama kamu" maxlength="30" autocomplete="off">
+ <select id="sb" aria-label="Sebutan"><option value="Pak">Saya dipanggil Pak</option><option value="Bu">Saya dipanggil Bu</option></select>
+ <button class="btn" id="go">Mulai hari ini</button>
+ <p style="margin-top:10px;font-size:13px">Pakai earphone. Musiknya ikut berubah mengikuti suasana hatimu.</p>
+</section>
+
+<section class="panel hidden" id="s1">
+ <div class="clock" id="ck"></div><div class="place" id="pl"></div>
+ <h2 id="jd"></h2>
+ <p class="q" id="qq"></p>
+ <div id="op"></div>
+</section>
+
+<section class="panel hidden" id="s2">
+ <h2>Yang terjadi setelahnya</h2>
+ <p class="q" id="rt"></p>
+ <div class="voice"><small id="vw"></small><span id="vt"></span></div>
+ <div class="chips" id="ch"></div>
+ <div class="ref" id="rf"></div>
+ <button class="btn" id="nx">Lanjut</button>
+</section>
+
+<section class="panel hidden" id="s3">
+ <div class="boss"><svg id="bs" viewBox="0 0 200 210" role="img" aria-label="Animasi atasan yang marah lalu perlahan tenang"><circle id="ba" cx="100" cy="105" r="98" fill="#ff6b5e" opacity=".22"/><circle id="s1" cx="28" cy="70" r="7" fill="#fff" opacity="0"/><circle id="s2" cx="172" cy="70" r="7" fill="#fff" opacity="0"/><g id="bg"><circle id="bh" cx="100" cy="108" r="64" fill="#e8574a"/><path d="M38 100Q36 42 100 42Q164 42 162 100Q150 64 100 64Q50 64 38 100Z" fill="#2a1a14"/><ellipse id="el" cx="75" cy="102" rx="13" ry="8" fill="#fff"/><ellipse id="er" cx="125" cy="102" rx="13" ry="8" fill="#fff"/><circle id="pl" cx="77" cy="102" r="4" fill="#2a1a14"/><circle id="pr" cx="123" cy="102" r="4" fill="#2a1a14"/><line id="bl" x1="58" y1="74" x2="90" y2="88" stroke="#2a1a14" stroke-width="7" stroke-linecap="round"/><line id="br" x1="142" y1="74" x2="110" y2="88" stroke="#2a1a14" stroke-width="7" stroke-linecap="round"/><path id="mo" d="M72 142Q100 112 128 142" fill="none" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/><path id="av" d="M140 52q6 6 0 12M158 52q-6 6 0 12M143 49q6-5 12 0M143 67q6 5 12 0" fill="none" stroke="#c4271a" stroke-width="3" stroke-linecap="round"/></g></svg></div><div class="bcap" id="bc"></div><button class="rep" id="rep">Putar ulang animasi</button>
+ <p id="f1" style="color:var(--amber)"></p>
+ <h1 id="f2" style="font-size:26px"></h1>
+ <p class="q" id="f3"></p>
+ <div class="ref" id="f4"></div>
+ <div id="pick">
+  <h2 style="margin-top:20px;font-size:18px">Janji perubahanmu</h2>
+  <p>Pilih tepat 3 hal yang akan kamu lakukan mulai besok pagi.</p>
+  <div id="cm"></div>
+  <button class="btn" id="kunci" disabled>Pilih 3 janji</button>
+ </div>
+ <div class="card hidden" id="kartu"><b id="kn"></b><ul id="kl"></ul><p style="margin-top:12px;font-size:13px">Screenshot kartu ini, lalu simpan di tempat yang sering kamu lihat.</p></div>
+ <button class="btn hidden" id="ulang" onclick="location.reload()">Main lagi</button>
+</section>
+<p class="by">Game Cermin Diri · Pak Zulfan · TC Medan x Indomaret</p>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+let nama="",SB="Pak",PB="Ayah",i=0,M={t:60,h:60,c:30},cnt={m:0,d:0,t:0},log=[];
+const R=s=>s.replace(/\{S\}/g,SB).replace(/\{P\}/g,PB);
+const S=[
+{tm:"08.05",pl:"Ruang kerja · pagi",n:"Laporan yang salah ketik",w:"Rina, staf admin",q:"Kamu kurang tidur dan belum minum kopi. Rina menyerahkan laporan bulanan untuk rapat jam 9. Kamu langsung melihat angka totalnya salah ketik: tertulis 12 juta, seharusnya 21 juta.",
+ ref:"Kesalahan yang sama bisa dijawab dengan dua cara. Satu membuat orang mengecil, satu membuat orang memperbaiki.",o:[
+ {k:"m",t:"Lempar kertas ke meja: “Ini yang kamu sebut teliti?! Ulangi semuanya!”",e:[-20,-5,-10],r:"Rina menunduk dan tangannya gemetar saat mengetik ulang. Karena panik, ia butuh 40 menit dan membuat dua salah ketik baru.",v:"Aku sudah cek tiga kali semalam. Kenapa selalu aku yang disalahkan?"},
+ {k:"d",t:"Menghela napas panjang: “Ya sudahlah, saya memang tidak berharap banyak.”",e:[-10,-5,-3],r:"Rina tersenyum kaku dan memperbaikinya. Sejak itu ia menghindari tatapanmu setiap kali berpapasan.",v:"Lebih sakit dari dibentak."},
+ {k:"t",t:"Tunjukkan angkanya: “Bisa tolong cek bagian ini? Kita masih punya 40 menit.”",e:[10,10,8],r:"Rina memperbaikinya dalam lima menit, lalu berterima kasih karena diberi tahu sebelum rapat.",v:"Untung ketahuan sekarang, bukan di depan direktur."}]},
+{tm:"10.30",pl:"Ruang rapat",n:"Target yang meleset",w:"Doni, tim penjualan",q:"Penjualan baru 78% dari target. Doni mengangkat tangan dan ingin menjelaskan bahwa dua toko utama kehabisan stok selama tiga minggu. Seisi ruangan menunggu reaksimu.",
+ ref:"Orang yang takut bicara tidak berhenti punya informasi. Mereka hanya berhenti memberikannya kepadamu.",o:[
+ {k:"m",t:"Gebrak meja: “Alasan! Tiap bulan alasan yang sama!”",e:[-20,-15,-10],r:"Ruangan hening. Bima sebenarnya tahu penyebab lain yang penting, tetapi ia memilih diam. Informasi itu tidak pernah sampai kepadamu.",v:"Lain kali lebih baik diam daripada dimarahi."},
+ {k:"d",t:"Potong ucapannya: “Saya tidak butuh penjelasan. Saya butuh hasil.”",e:[-10,-10,-3],r:"Rapat selesai cepat, tetapi tanpa solusi. Masalah stok masih ada bulan depan.",v:"Jadi untuk apa ada rapat kalau kami tidak boleh bicara?"},
+ {k:"t",t:"“Silakan, Doni. Jelaskan. Setelah itu kita cari cara supaya bulan depan tidak terulang.”",e:[10,15,5],r:"Terungkap bahwa pengiriman ke dua toko utama tertahan. Bima menambahkan datanya, dan dalam 20 menit tim menyusun rencana.",v:"Akhirnya kami didengar."}]},
+{tm:"13.10",pl:"Depan ruang kerja · siang",n:"Karyawan baru yang terlambat",w:"Bima, karyawan baru",q:"Bima, tiga hari lagi selesai masa percobaan, datang 40 menit terlambat dengan wajah kusut. Ini bukan pertama kalinya. Kamu belum tahu alasannya.",
+ ref:"Di balik keterlambatan, hampir selalu ada cerita yang belum sempat kamu dengar.",o:[
+ {k:"m",t:"“Kamu pikir ini warung?! Kalau tidak niat, resign saja!”",e:[-20,-5,-8],r:"Bima meminta maaf dengan suara bergetar. Sore itu ia mengajukan surat pengunduran diri. Belakangan kamu tahu ibunya dirawat di rumah sakit dan ia berjaga bergantian sejak subuh.",v:"Aku cuma butuh seseorang bertanya apakah aku baik-baik saja."},
+ {k:"d",t:"Mencatat di buku kehadiran sambil menggeleng: “Anak muda zaman sekarang.”",e:[-10,-5,-3],r:"Bima merasa dinilai tanpa pernah diberi kesempatan bercerita. Ia bertahan, tetapi bekerja seadanya.",v:"Tidak ada gunanya cerita."},
+ {k:"t",t:"Ajak bicara di ruang kosong: “Ada apa? Beberapa hari ini kamu sering terlambat.”",e:[15,5,8],r:"Bima bercerita soal ibunya yang sakit. Kamu mengatur jam kerja fleksibel selama dua minggu. Ia bekerja lebih sungguh-sungguh dari sebelumnya.",v:"Ternyata atasanku manusia juga."}]},
+{tm:"15.45",pl:"Gudang dan kantor",n:"Kesalahan besar",w:"Tim gudang",q:"Barang salah kirim ke cabang dan pelanggan besar komplain lewat telepon. Ia minta jawaban hari ini juga. Tim gudang tegang, dan kamu belum tahu siapa yang salah.",
+ ref:"Cari solusi dulu, baru cari sebab. Mencari siapa yang salah hanya membuat orang menyembunyikan kesalahan.",o:[
+ {k:"m",t:"“Siapa yang salah?! Saya mau namanya sekarang!”",e:[-20,-20,-12],r:"Semua saling tuding. Dua jam habis untuk mencari kambing hitam sementara pelanggan menunggu, dan ia menutup telepon dengan kecewa.",v:"Kalau aku salah, mending kusembunyikan. Aman."},
+ {k:"d",t:"Dingin: “Selesaikan dulu. Nanti kita bahas siapa yang bertanggung jawab.”",e:[-10,-5,-3],r:"Pengiriman ulang selesai, tetapi semua tahu akan ada pengadilan setelahnya.",v:"Kami bekerja sambil ketakutan."},
+ {k:"t",t:"“Kita selesaikan pelanggannya dulu, penyebab sistemnya sesudah itu. Siapa butuh bantuan apa?”",e:[10,20,5],r:"Barang pengganti terkirim malam itu. Esoknya ketahuan penyebabnya form pesanan yang membingungkan, bukan kelalaian satu orang. Formnya diperbaiki.",v:"Pertama kalinya aku tidak takut mengaku."}]},
+{tm:"17.20",pl:"Ruang kerja · sore",n:"Amplop di atas meja",w:"Pak Harjo, karyawan 12 tahun",q:"Pak Harjo, karyawan paling senior dan paling pendiam, meletakkan sebuah amplop di mejamu. “Ini bukan soal gaji, {S}.” Isinya surat pengunduran diri.",
+ ref:"Orang jarang pergi karena pekerjaannya. Mereka pergi karena cara mereka diperlakukan.",o:[
+ {k:"m",t:"“Oh, mau pergi? Silakan! Banyak yang antre gantikan kamu!”",e:[-20,-15,-10],r:"Pak Harjo tersenyum pahit lalu mengangguk. Dua belas tahun pengalaman, hubungan dengan pelanggan, dan ilmu yang tidak pernah tertulis ikut pergi bersamanya.",v:"Aku sudah menahan terlalu lama."},
+ {k:"d",t:"“Ya sudah, serahkan tugasmu ke Doni dan jangan tinggalkan pekerjaan.”",e:[-10,-10,-3],r:"Prosesnya cepat dan dingin. Setelah itu, dua orang lain mulai diam-diam mencari lowongan.",v:"Dua belas tahun, tidak ada satu pun pertanyaan “kenapa”."},
+ {k:"t",t:"“Duduk dulu, Pak. Boleh saya dengar alasannya? Saya ingin tahu apa yang salah dari saya.”",e:[20,10,10],r:"Pak Harjo jujur: ia lelah dibentak di depan anak muda dan merasa tidak dihargai. Kamu mendengarkan tanpa membela diri. Ia belum memutuskan menarik surat itu, tetapi untuk pertama kali mengucapkan terima kasih.",v:"Setidaknya hari ini aku merasa didengar."}]},
+{tm:"21.30",pl:"Ruang tamu rumah",n:"Yang menunggu di rumah",w:"Putrimu, 9 tahun",q:"Kamu pulang dengan wajah yang masih tegang. Putrimu menunggu di ruang tamu. “{P}, tadi aku dengar {P} marah-marah di telepon. Aku kadang takut kalau {P} pulang masih marah.”",
+ ref:"Kemarahan di kantor tidak berhenti di pintu kantor. Ia ikut pulang bersamamu.",o:[
+ {k:"m",t:"“{P} capek! Jangan ganggu, masuk kamar!”",e:[-10,-5,-10],r:"Ia masuk kamar dengan mata berkaca-kaca. Kamu sadar kemarahan kantor sudah ikut pulang ke rumah.",v:"Kalau {P} marah, aku diam saja."},
+ {k:"d",t:"“Sudah, belajar sana. Jangan ikut campur urusan orang dewasa.”",e:[0,0,-4],r:"Ia mengangguk lalu pergi. Pertanyaannya menggantung di kepalamu sepanjang malam.",v:"Ternyata aku tidak boleh bertanya."},
+ {k:"t",t:"Peluk dia: “Maaf ya. {P} salah tadi. {P} sedang belajar jadi lebih sabar.”",e:[10,5,15],r:"Ia memelukmu erat. Kamu sadar satu-satunya orang yang tidak takut bicara jujur adalah dia, dan kamu hampir kehilangan itu.",v:"Aku sayang {P}."}]}
+];
+const COM=["Tarik napas 5 detik sebelum bereaksi","Tanya “ada apa?” sebelum menilai","Koreksi secara pribadi, puji di depan umum","Cari solusi dulu, baru cari penyebabnya","Minta maaf saat salah, tanpa gengsi","Sediakan waktu rutin untuk mendengar tim"];
+
+/* ===== Audio adaptif ===== */
+let ac,mst,playing=false,nextT=0,tm,bi=0;
+const hz=m=>440*Math.pow(2,(m-69)/12);
+const CH={hot:[[47,50,54],[45,48,52],[47,50,54],[44,47,51]],mid:[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],calm:[[48,52,55],[55,59,62],[57,60,64],[53,57,60]]};
+function tone(f,t,d,ty,v,a,lp){const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+d);let n=o;if(lp){const b=ac.createBiquadFilter();b.type='lowpass';b.frequency.value=lp;o.connect(b);n=b}n.connect(g);g.connect(mst);o.start(t);o.stop(t+d+.1)}
+function kick(t,v){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(40,t+.16);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.28);o.connect(g);g.connect(mst);o.start(t);o.stop(t+.32)}
+const mood=()=>M.c<35?'hot':M.c<65?'mid':'calm';
+function bar(t,n){const md=mood(),c=CH[md][n%4],bt=60/(md==='hot'?74:md==='mid'?58:60);
+ if(md==='hot'){c.forEach(m=>tone(hz(m),t,bt*4.2,'sawtooth',.025,bt,420));tone(hz(c[0]-12),t,bt*4,'sine',.15,.05);
+  for(let b=0;b<4;b++){kick(t+b*bt,.3);kick(t+b*bt+.3*bt,.17)}tone(hz(c[1]+24),t+bt*2,bt*2,'sine',.03,.5)}
+ else if(md==='mid'){c.forEach(m=>tone(hz(m),t,bt*4.2,'triangle',.04,bt*1.2));tone(hz(c[0]-12),t,bt*4,'sine',.12,.1);tone(hz(c[2]+12),t+bt,bt*3,'triangle',.07,.1);tone(hz(c[1]+12),t+bt*3,bt*1.5,'triangle',.05,.1)}
+ else{c.forEach(m=>tone(hz(m),t,bt*4.2,'sine',.045,bt));tone(hz(c[0]-12),t,bt*4,'sine',.12,.1);for(let j=0;j<8;j++)tone(hz(c[j%3]+12),t+j*bt/2,bt*1.5,'triangle',.07,.02)}
+ return bt*4}
+function sched(){if(!playing)return;while(nextT<ac.currentTime+2.2){nextT+=bar(nextT,bi++)}tm=setTimeout(sched,600)}
+function music(on){if(on){if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();mst=ac.createGain();mst.gain.value=.85;mst.connect(ac.destination)}ac.resume();playing=true;nextT=ac.currentTime+.2;sched();$('snd').textContent='🔊'}else{playing=false;clearTimeout(tm);if(ac)ac.suspend();$('snd').textContent='🔇'}}
+function slam(){if(!ac||!playing)return;kick(ac.currentTime,.95);kick(ac.currentTime+.09,.55)}
+function chime(){if(!ac||!playing)return;const t=ac.currentTime;tone(hz(84),t,1.8,'sine',.1,.01);tone(hz(88),t+.12,1.8,'sine',.08,.01)}
+$('snd').onclick=()=>music(!playing);
+
+/* ===== Alur ===== */
+function show(n){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));$('s'+n).classList.remove('hidden');$('hud').classList.toggle('hidden',n!==1&&n!==2);window.scrollTo(0,0)}
+const clamp=v=>Math.max(0,Math.min(100,v));
+function meters(){[['mt','t','Tim'],['mh','h','Hasil'],['mc','c','Tenang']].forEach(a=>{const e=$(a[0]);e.firstChild.nodeValue=a[2]+' ';e.querySelector('b').textContent=M[a[1]];e.querySelector('i').style.width=M[a[1]]+'%';e.classList.toggle('low',M[a[1]]<35)});
+ $('glow').style.backgroundColor=`hsl(${Math.round(M.c*1.9)} 55% 22%)`;$('glow').classList.toggle('hot',M.c<35)}
+$('go').onclick=()=>{nama=$('nama').value.trim()||"Atasan";SB=$('sb').value;PB=SB==="Pak"?"Ayah":"Ibu";music(true);scene()};
+function scene(){const s=S[i];show(1);meters();$('ck').textContent=s.tm;$('pl').textContent=s.pl;$('jd').textContent=s.n;$('qq').textContent=R(s.q);
+ $('op').innerHTML=s.o.map((o,j)=>`<button class="opt" data-j="${j}">${R(o.t)}</button>`).join('')}
+$('op').onclick=e=>{const b=e.target.closest('.opt');if(b)choose(+b.dataset.j)};
+function choose(j){const s=S[i],o=s.o[j],d=o.e;M.t=clamp(M.t+d[0]);M.h=clamp(M.h+d[1]);M.c=clamp(M.c+d[2]);cnt[o.k]++;log.push(o.k);
+ if(o.k==='m')slam();else if(o.k==='t')chime();
+ $('rt').textContent=R(o.r);$('vw').textContent="Di benak "+s.w+":";$('vt').textContent="“"+R(o.v)+"”";$('rf').textContent=s.ref;
+ $('ch').innerHTML=[['Tim',d[0]],['Hasil',d[1]],['Tenang',d[2]]].filter(c=>c[1]).map(c=>`<span class="chip ${c[1]>0?'up':'dn'}">${c[0]} ${c[1]>0?'+':''}${c[1]}</span>`).join('')||'<span class="chip">Tidak ada perubahan</span>';
+ $('nx').textContent=i>=S.length-1?'Lihat cerminnya':'Lanjut';meters();show(2)}
+$('nx').onclick=()=>{i++;if(i>=S.length)final();else scene()};
+
+let bossTok=0;
+function boss(){const tok=++bossTok,t0=performance.now(),RQ=matchMedia('(prefers-reduced-motion:reduce)').matches,L=(a,b,p)=>a+(b-a)*p,E=x=>x*x*(3-2*x),A=(id,o)=>{const e=$(id);for(const k in o)e.setAttribute(k,o[k])};let st=-1;
+ const CAP=["“Kenapa selalu begini?!”","Menarik napas panjang…","Mendengar dulu, baru bicara."];
+ (function f(now){if(tok!==bossTok)return;const t=(now-t0)/1000,ns=RQ?2:t<2.4?0:t<4.6?1:2,p=ns===0?0:ns===1?E((t-2.4)/2.2):1,g=1-p,sh=RQ?0:g;
+  if(ns!==st){st=ns;$('bc').textContent=CAP[ns];if(ns===0)slam();if(ns===1)chime()}
+  $('bg').setAttribute('transform',`translate(${Math.sin(t*45)*3*sh} 0) translate(100 108) scale(${1+.015*p*Math.sin(t*2)}) translate(-100 -108)`);
+  A('bh',{fill:`hsl(${L(6,28,p)} ${L(78,62,p)}% ${L(56,78,p)}%)`});A('ba',{fill:`hsl(${L(2,170,p)} 65% 50%)`});
+  const oy=L(74,84,p),iy=L(88,80,p);A('bl',{x1:58,y1:oy,x2:90,y2:iy});A('br',{x1:142,y1:oy,x2:110,y2:iy});
+  A('el',{ry:L(8,11,p)});A('er',{ry:L(8,11,p)});A('pl',{r:L(4,6,p)});A('pr',{r:L(4,6,p)});
+  const cy=L(112,172,p)+(ns===0&&!RQ?Math.sin(t*28)*6:0);A('mo',{d:`M72 142 Q100 ${cy} 128 142`});
+  $('av').style.opacity=g;const q=(t*.9)%1;['s1','s2'].forEach((id,n)=>{const u=(q+n*.5)%1;A(id,{cy:70-u*34,opacity:RQ?0:g*(1-u)*.8})});
+  requestAnimationFrame(f)})(t0)}
+$('rep').onclick=boss;
+function final(){const t=cnt.t;let k,d;
+ if(t>=5){k="Air Tenang";d="Kamu memilih mendengar sebelum menghakimi. Tegas tidak harus keras, dan orang bekerja lebih baik saat merasa aman di dekatmu."}
+ else if(t>=2){k="Api Unggun";d="Hangat saat tenang, tetapi masih bisa membakar saat lelah dan tertekan. Kamu sudah tahu caranya, tinggal menjadikannya kebiasaan."}
+ else{k="Gunung Api yang Mulai Sadar";d="Kamu masih sering meledak atau menyindir. Tetapi lihat baik-baik apa yang mereka pikirkan setelah itu. Menyadarinya adalah langkah pertama yang paling sulit."}
+ $('f1').textContent=`Tim ${M.t} · Hasil ${M.h} · Ketenangan ${M.c}`;$('f2').textContent=nama+", "+k;$('f3').textContent=d;
+ $('f4').textContent="Marah terasa seperti kekuatan, padahal sering hanya cara tercepat untuk membuat orang berhenti jujur kepadamu. Kamu tidak harus berhenti tegas. Kamu hanya perlu berhenti menakut-nakuti.";
+ $('cm').innerHTML=COM.map((c,j)=>`<button class="opt" data-j="${j}">${c}</button>`).join('');show(3);boss()}
+$('cm').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const n=document.querySelectorAll('#cm .on').length;if(!b.classList.contains('on')&&n>=3)return;b.classList.toggle('on');
+ const m=document.querySelectorAll('#cm .on').length;$('kunci').disabled=m!==3;$('kunci').textContent=m===3?'Kunci janji ini':`Pilih 3 janji (${m}/3)`};
+$('kunci').onclick=()=>{$('kn').textContent="Janji "+SB+" "+nama+" mulai besok pagi:";$('kl').innerHTML=[...document.querySelectorAll('#cm .on')].map(b=>`<li>${b.textContent}</li>`).join('');
+ $('pick').classList.add('hidden');$('kartu').classList.remove('hidden');$('ulang').classList.remove('hidden')};
+</script>
+</body>
+</html>
